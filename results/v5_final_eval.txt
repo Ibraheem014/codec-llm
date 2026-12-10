@@ -1,0 +1,449 @@
+﻿================================================================================
+Codec-MoE CUDA v5.4 Final Interleaved Evaluation Report
+Date: 2026-12-08 21:21:35
+Hardware: RTX 5080 16GB (sm_120a) | Ryzen 7 9800X3D (AVX-512) | 64GB DDR5-6000
+================================================================================
+
+=== PART 1: llama-bench (pp4, pp8, pp64, tg128, -r 3 -t 8 -lm none) ===
+--- Qwen4 Stock UD-Q4_K_M (-ncmoe 16) ---
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |         16 |       none |             pp4 |       123.45 ± 15.68 |
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |         16 |       none |             pp8 |       204.50 ± 36.20 |
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |         16 |       none |            pp64 |        105.24 ± 1.93 |
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |         16 |       none |           tg128 |         23.94 ± 0.12 |
+--- Qwen4 v5.4 Q-HQ (KLD 0.0461) ---
+  codec_moe_cuda v5.4 (594GB/s branchless 3-bucket lb6 + pipelined L3 + prewarm=1939 + sub4=0 + reg-C6): loaded 'E:\codec-llm\models\Qwen4-35B-A3B.cmoe' (arch=qwen4exp, layers=41, E=256, K=8, embd=2048, ff=512, rot=rht, op=silu, lam=0.00160, vram_mult=0.60, p1_pcie=2.50, p2_pcie=6.00, loop_lm=1.00/1.00/1.00, VRAM P0=7872.00 MiB, meta=1312.00 MiB, P1+P2-cache=1939/20992 slots (1454.25 MiB, p2_cache=0), mapped DDR5 P1+P2=15744.00 MiB)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |             pp4 |        113.13 ± 4.96 |
+  RDO levels: L0=7.85% (1008986), L1=23.49% (3021423), L2=58.68% (7547425), L3=9.98% (1283606) | avg=3.416 bits
+  PCIe H2D: 2097.55 MiB transferred vs 7536.00 MiB unpruned 6b (27.83% of unpruned, 3.59x reduction)
+  P1 Cache: hits=1240, misses=3784 (24.68% hit rate)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |             pp8 |       171.68 ± 14.09 |
+  RDO levels: L0=7.56% (1939262), L1=22.00% (5641528), L2=60.31% (15463325), L3=10.13% (2596845) | avg=3.460 bits
+  PCIe H2D: 3865.20 MiB transferred vs 15024.00 MiB unpruned 6b (25.73% of unpruned, 3.89x reduction)
+  P1 Cache: hits=3287, misses=6729 (32.82% hit rate)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |            pp64 |       394.76 ± 20.12 |
+  RDO levels: L0=7.42% (15172054), L1=20.44% (41814866), L2=61.99% (126794667), L3=10.16% (20772653) | avg=3.498 bits
+  PCIe H2D: 26623.18 MiB transferred vs 119856.00 MiB unpruned 6b (22.21% of unpruned, 4.50x reduction)
+  P1 Cache: hits=35152, misses=44752 (43.99% hit rate)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |           tg128 |         89.19 ± 1.80 |
+  RDO levels: L0=7.46% (23524021), L1=18.79% (59277673), L2=63.62% (200655943), L3=10.13% (31934363) | avg=3.528 bits
+  PCIe H2D: 32805.61 MiB transferred vs 184800.00 MiB unpruned 6b (17.75% of unpruned, 5.63x reduction)
+  P1 Cache: hits=70186, misses=53014 (56.97% hit rate)
+--- Qwen4 v5.4 Q-BAL-S4 (KLD 0.0667) ---
+  codec_moe_cuda v5.4 (594GB/s branchless 3-bucket lb6 + pipelined L3 + prewarm=2595 + sub4=1 + reg-C6): loaded 'E:\codec-llm\models\Qwen4-35B-A3B.cmoe' (arch=qwen4exp, layers=41, E=256, K=8, embd=2048, ff=512, rot=rht, op=silu, lam=0.00160, vram_mult=0.60, p1_pcie=10.00, p2_pcie=16.00, loop_lm=1.00/1.00/1.00, VRAM P0=7872.00 MiB, meta=820.00 MiB, P1+P2-cache=2595/20992 slots (1946.25 MiB, p2_cache=0), mapped DDR5 P1+P2=15744.00 MiB)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |             pp4 |       191.03 ± 10.50 |
+  RDO levels: L0=7.83% (1007591), L1=37.21% (4785166), L2=52.21% (6714495), L3=2.75% (354188) | avg=2.998 bits
+  PCIe H2D: 1078.23 MiB transferred vs 7536.00 MiB unpruned 6b (14.31% of unpruned, 6.99x reduction)
+  P1 Cache: hits=1692, misses=3332 (33.68% hit rate)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |             pp8 |       266.51 ± 25.76 |
+  RDO levels: L0=7.57% (1939833), L1=33.85% (8678348), L2=55.80% (14306690), L3=2.79% (716089) | avg=3.076 bits
+  PCIe H2D: 1941.53 MiB transferred vs 15024.00 MiB unpruned 6b (12.92% of unpruned, 7.74x reduction)
+  P1 Cache: hits=4209, misses=5807 (42.02% hit rate)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |            pp64 |       652.06 ± 35.98 |
+  RDO levels: L0=7.40% (15134597), L1=29.61% (60561590), L2=60.19% (123130911), L3=2.80% (5727142) | avg=3.168 bits
+  PCIe H2D: 12566.47 MiB transferred vs 119856.00 MiB unpruned 6b (10.48% of unpruned, 9.54x reduction)
+  P1 Cache: hits=42895, misses=37009 (53.68% hit rate)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |           tg128 |        112.28 ± 2.76 |
+  RDO levels: L0=7.47% (23555999), L1=22.14% (69827278), L2=67.57% (213112473), L3=2.82% (8896250) | avg=3.315 bits
+  PCIe H2D: 11157.63 MiB transferred vs 184800.00 MiB unpruned 6b (6.04% of unpruned, 16.56x reduction)
+  P1 Cache: hits=91524, misses=31676 (74.29% hit rate)
+--- Qwen4 v5.4 Q-TURBO (zero-PCIe) ---
+  codec_moe_cuda v5.4 (594GB/s branchless 3-bucket lb6 + pipelined L3 + prewarm=2595 + sub4=1 + reg-C6): loaded 'E:\codec-llm\models\Qwen4-35B-A3B.cmoe' (arch=qwen4exp, layers=41, E=256, K=8, embd=2048, ff=512, rot=rht, op=silu, lam=0.00140, vram_mult=0.60, p1_pcie=1000.00, p2_pcie=1000.00, loop_lm=1.00/1.00/1.00, VRAM P0=7872.00 MiB, meta=820.00 MiB, P1+P2-cache=2595/20992 slots (1946.25 MiB, p2_cache=0), mapped DDR5 P1+P2=15744.00 MiB)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |             pp4 |       331.27 ± 70.94 |
+  RDO levels: L0=7.42% (954627), L1=64.62% (8310824), L2=27.95% (3595392), L3=0.00% (597) | avg=2.411 bits
+  PCIe H2D: 5.88 MiB transferred vs 7536.00 MiB unpruned 6b (0.08% of unpruned, 1281.23x reduction)
+  P1 Cache: hits=1707, misses=3317 (33.98% hit rate)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |             pp8 |       558.05 ± 44.68 |
+  RDO levels: L0=7.20% (1846953), L1=57.53% (14751753), L2=35.26% (9041173), L3=0.00% (1081) | avg=2.561 bits
+  PCIe H2D: 9.48 MiB transferred vs 15024.00 MiB unpruned 6b (0.06% of unpruned, 1585.38x reduction)
+  P1 Cache: hits=4294, misses=5722 (42.87% hit rate)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |            pp64 |     1499.81 ± 109.50 |
+  RDO levels: L0=7.05% (14418661), L1=46.75% (95626474), L2=46.20% (94500354), L3=0.00% (8751) | avg=2.783 bits
+  PCIe H2D: 57.17 MiB transferred vs 119856.00 MiB unpruned 6b (0.05% of unpruned, 2096.67x reduction)
+  P1 Cache: hits=44731, misses=35173 (55.98% hit rate)
+  | qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA       |  99 |       none |           tg128 |        128.39 ± 1.28 |
+  RDO levels: L0=7.06% (22263832), L1=31.41% (99050384), L2=61.53% (194064289), L3=0.00% (13495) | avg=3.090 bits
+  PCIe H2D: 60.43 MiB transferred vs 184800.00 MiB unpruned 6b (0.03% of unpruned, 3057.98x reduction)
+  P1 Cache: hits=91929, misses=31271 (74.62% hit rate)
+--- Inkling Stock UD-Q4_K_M (-ncmoe 3) ---
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |       none |             pp4 |       202.62 ± 15.88 |
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |       none |             pp8 |       269.18 ± 12.78 |
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |       none |            pp64 |       687.59 ± 25.93 |
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |       none |           tg128 |         91.51 ± 0.82 |
+--- Inkling v5.4 I-HQ-S4 (KLD 0.0109) ---
+  codec_moe_cuda v5.4 (594GB/s branchless 3-bucket lb6 + pipelined L3 + prewarm=3072 + sub4=1 + reg-C6): loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=0.00140, vram_mult=0.58, p1_pcie=10.00, p2_pcie=10.00, loop_lm=1.00/1.00/1.00, VRAM P0=5832.00 MiB, meta=546.75 MiB, P1+P2-cache=3181/6144 slots (6038.93 MiB, p2_cache=0), mapped DDR5 P1+P2=11664.00 MiB)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |             pp4 |       162.31 ± 11.64 |
+  RDO levels: L0=11.08% (2351924), L1=14.15% (3004204), L2=68.49% (14543403), L3=6.28% (1334133) | avg=3.400 bits
+  PCIe H2D: 732.86 MiB transferred vs 23328.00 MiB unpruned 6b (3.14% of unpruned, 31.83x reduction)
+  P1 Cache: hits=6144, misses=0 (100.00% hit rate)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |             pp8 |       234.03 ± 16.67 |
+  RDO levels: L0=10.42% (4426746), L1=13.79% (5856839), L2=69.49% (29508620), L3=6.30% (2675123) | avg=3.433 bits
+  PCIe H2D: 1469.49 MiB transferred vs 46656.00 MiB unpruned 6b (3.15% of unpruned, 31.75x reduction)
+  P1 Cache: hits=12288, misses=0 (100.00% hit rate)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |            pp64 |        400.45 ± 7.30 |
+  RDO levels: L0=8.57% (29101978), L1=12.19% (41427318), L2=72.75% (247151787), L3=6.49% (22057541) | avg=3.543 bits
+  PCIe H2D: 12116.57 MiB transferred vs 373248.00 MiB unpruned 6b (3.25% of unpruned, 30.80x reduction)
+  P1 Cache: hits=98304, misses=0 (100.00% hit rate)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |           tg128 |         82.74 ± 1.03 |
+  RDO levels: L0=8.63% (44075100), L1=12.25% (62612687), L2=72.67% (371285956), L3=6.45% (32961297) | avg=3.539 bits
+  PCIe H2D: 18106.18 MiB transferred vs 561330.00 MiB unpruned 6b (3.23% of unpruned, 31.00x reduction)
+  P1 Cache: hits=147840, misses=0 (100.00% hit rate)
+--- Inkling v5.4 I-FAST-S4 (KLD 0.0143) ---
+  codec_moe_cuda v5.4 (594GB/s branchless 3-bucket lb6 + pipelined L3 + prewarm=3072 + sub4=1 + reg-C6): loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=0.00160, vram_mult=0.70, p1_pcie=50.00, p2_pcie=22.00, loop_lm=1.00/1.00/1.00, VRAM P0=5832.00 MiB, meta=546.75 MiB, P1+P2-cache=3181/6144 slots (6038.93 MiB, p2_cache=0), mapped DDR5 P1+P2=11664.00 MiB)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |             pp4 |       238.01 ± 16.18 |
+  RDO levels: L0=12.56% (2666968), L1=15.73% (3341081), L2=69.76% (14813153), L3=1.94% (412462) | avg=3.222 bits
+  PCIe H2D: 226.57 MiB transferred vs 23328.00 MiB unpruned 6b (0.97% of unpruned, 102.96x reduction)
+  P1 Cache: hits=6144, misses=0 (100.00% hit rate)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |             pp8 |       312.44 ± 15.12 |
+  RDO levels: L0=11.85% (5033114), L1=15.43% (6554761), L2=70.76% (30049754), L3=1.95% (829699) | avg=3.256 bits
+  PCIe H2D: 455.77 MiB transferred vs 46656.00 MiB unpruned 6b (0.98% of unpruned, 102.37x reduction)
+  P1 Cache: hits=12288, misses=0 (100.00% hit rate)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |            pp64 |       687.59 ± 15.02 |
+  RDO levels: L0=9.79% (33246560), L1=13.75% (46709150), L2=74.67% (253693715), L3=1.79% (6089199) | avg=3.369 bits
+  PCIe H2D: 3344.90 MiB transferred vs 373248.00 MiB unpruned 6b (0.90% of unpruned, 111.59x reduction)
+  P1 Cache: hits=98304, misses=0 (100.00% hit rate)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |           tg128 |         97.38 ± 3.44 |
+  RDO levels: L0=9.88% (50486990), L1=13.84% (70730301), L2=74.49% (380618446), L3=1.78% (9099303) | avg=3.364 bits
+  PCIe H2D: 4998.40 MiB transferred vs 561330.00 MiB unpruned 6b (0.89% of unpruned, 112.30x reduction)
+  P1 Cache: hits=147840, misses=0 (100.00% hit rate)
+--- Inkling v5.4 I-TURBO (KLD 0.0224) ---
+  codec_moe_cuda v5.4 (594GB/s branchless 3-bucket lb6 + pipelined L3 + prewarm=3072 + sub4=1 + reg-C6): loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=0.00120, vram_mult=0.55, p1_pcie=1000.00, p2_pcie=1000.00, loop_lm=1.00/1.00/1.00, VRAM P0=5832.00 MiB, meta=546.75 MiB, P1+P2-cache=3181/6144 slots (6038.93 MiB, p2_cache=0), mapped DDR5 P1+P2=11664.00 MiB)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |             pp4 |       252.14 ± 16.62 |
+  RDO levels: L0=10.11% (2146113), L1=13.11% (2784344), L2=76.77% (16300829), L3=0.01% (2378) | avg=3.334 bits
+  PCIe H2D: 1.31 MiB transferred vs 23328.00 MiB unpruned 6b (0.01% of unpruned, 17858.42x reduction)
+  P1 Cache: hits=6144, misses=0 (100.00% hit rate)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |             pp8 |       344.41 ± 15.76 |
+  RDO levels: L0=9.46% (4019088), L1=12.74% (5411624), L2=77.78% (33032224), L3=0.01% (4392) | avg=3.367 bits
+  PCIe H2D: 2.41 MiB transferred vs 46656.00 MiB unpruned 6b (0.01% of unpruned, 19338.49x reduction)
+  P1 Cache: hits=12288, misses=0 (100.00% hit rate)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |            pp64 |       643.70 ± 20.79 |
+  RDO levels: L0=7.84% (26632527), L1=11.25% (38236840), L2=80.90% (274840025), L3=0.01% (29232) | avg=3.462 bits
+  PCIe H2D: 16.06 MiB transferred vs 373248.00 MiB unpruned 6b (0.00% of unpruned, 23244.30x reduction)
+  P1 Cache: hits=98304, misses=0 (100.00% hit rate)
+  | inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |       none |           tg128 |        101.33 ± 1.61 |
+  RDO levels: L0=7.89% (40292679), L1=11.29% (57699570), L2=80.81% (412896041), L3=0.01% (46750) | avg=3.459 bits
+  PCIe H2D: 25.68 MiB transferred vs 561330.00 MiB unpruned 6b (0.00% of unpruned, 21858.18x reduction)
+  P1 Cache: hits=147840, misses=0 (100.00% hit rate)
+
+=== PART 2: Interleaved A-B-A-B End-to-End Generation — Qwen4-35B-A3B (-c 2048 -b 512 -ub 256 -n 256 --temp 0) ===
+
+-- Qwen4 Prompt: P1_Code --
+  [Q_Stock_AR    ] [ Prompt: 92.8 t/s | Generation: 80.1 t/s ] |  | 
+  [Q_v54_HQ_MTP  ] [ Prompt: 105.5 t/s | Generation: 99.8 t/s ] |  P1 Cache: hits=31315, misses=80613 (27.98% hit rate) |  PCIe H2D: 43181.39 MiB transferred vs 167892.00 MiB unpruned 6b (25.72% of unpruned, 3.89x reduction)
+  [Q_v54_BAL_MTP ] [ Prompt: 137.2 t/s | Generation: 154.8 t/s ] |  P1 Cache: hits=53918, misses=55666 (49.20% hit rate) |  PCIe H2D: 17381.90 MiB transferred vs 164376.00 MiB unpruned 6b (10.57% of unpruned, 9.46x reduction)
+  [Q_Stock_MTP   ] [ Prompt: 52.0 t/s | Generation: 31.5 t/s ] |  | 
+  [Q_v54_TRB_MTP ] [ Prompt: 146.9 t/s | Generation: 199.2 t/s ] |  P1 Cache: hits=51732, misses=65212 (44.24% hit rate) |  PCIe H2D: 109.48 MiB transferred vs 175416.00 MiB unpruned 6b (0.06% of unpruned, 1602.28x reduction)
+  [Q_v54_TRB_MTP ] [ Prompt: 180.3 t/s | Generation: 202.4 t/s ] |  P1 Cache: hits=62277, misses=52323 (54.34% hit rate) |  PCIe H2D: 86.06 MiB transferred vs 171900.00 MiB unpruned 6b (0.05% of unpruned, 1997.49x reduction)
+  [Q_Stock_MTP   ] [ Prompt: 57.6 t/s | Generation: 26.6 t/s ] |  | 
+  [Q_v54_BAL_MTP ] [ Prompt: 118.0 t/s | Generation: 136.6 t/s ] |  P1 Cache: hits=54036, misses=60236 (47.29% hit rate) |  PCIe H2D: 19013.33 MiB transferred vs 171408.00 MiB unpruned 6b (11.09% of unpruned, 9.02x reduction)
+  [Q_v54_HQ_MTP  ] [ Prompt: 117.9 t/s | Generation: 103.4 t/s ] |  P1 Cache: hits=49272, misses=68000 (42.02% hit rate) |  PCIe H2D: 37921.28 MiB transferred vs 175908.00 MiB unpruned 6b (21.56% of unpruned, 4.64x reduction)
+  [Q_Stock_AR    ] [ Prompt: 98.2 t/s | Generation: 81.9 t/s ] |  | 
+
+-- Qwen4 Prompt: P2_JSON --
+  [Q_Stock_AR    ] [ Prompt: 130.3 t/s | Generation: 80.0 t/s ] |  | 
+  [Q_v54_HQ_MTP  ] [ Prompt: 120.2 t/s | Generation: 112.0 t/s ] |  P1 Cache: hits=53121, misses=64103 (45.32% hit rate) |  PCIe H2D: 36859.64 MiB transferred vs 175836.00 MiB unpruned 6b (20.96% of unpruned, 4.77x reduction)
+  [Q_v54_BAL_MTP ] [ Prompt: 156.6 t/s | Generation: 155.7 t/s ] |  P1 Cache: hits=59216, misses=55992 (51.40% hit rate) |  PCIe H2D: 18135.54 MiB transferred vs 172812.00 MiB unpruned 6b (10.49% of unpruned, 9.53x reduction)
+  [Q_Stock_MTP   ] [ Prompt: 48.7 t/s | Generation: 38.1 t/s ] |  | 
+  [Q_v54_TRB_MTP ] [ Prompt: 178.0 t/s | Generation: 197.3 t/s ] |  P1 Cache: hits=47038, misses=70842 (39.90% hit rate) |  PCIe H2D: 131.64 MiB transferred vs 176820.00 MiB unpruned 6b (0.07% of unpruned, 1343.25x reduction)
+  [Q_v54_TRB_MTP ] [ Prompt: 202.6 t/s | Generation: 201.7 t/s ] |  P1 Cache: hits=61135, misses=54073 (53.06% hit rate) |  PCIe H2D: 96.72 MiB transferred vs 172812.00 MiB unpruned 6b (0.06% of unpruned, 1786.67x reduction)
+  [Q_Stock_MTP   ] [ Prompt: 56.8 t/s | Generation: 35.9 t/s ] |  | 
+  [Q_v54_BAL_MTP ] [ Prompt: 146.1 t/s | Generation: 114.6 t/s ] |  P1 Cache: hits=67544, misses=70376 (48.97% hit rate) |  PCIe H2D: 23615.27 MiB transferred vs 206880.00 MiB unpruned 6b (11.41% of unpruned, 8.76x reduction)
+  [Q_v54_HQ_MTP  ] [ Prompt: 126.8 t/s | Generation: 100.0 t/s ] |  P1 Cache: hits=59876, misses=67708 (46.93% hit rate) |  PCIe H2D: 39564.89 MiB transferred vs 191376.00 MiB unpruned 6b (20.67% of unpruned, 4.84x reduction)
+  [Q_Stock_AR    ] [ Prompt: 118.8 t/s | Generation: 79.3 t/s ] |  | 
+
+-- Qwen4 Prompt: P3_Tech --
+  [Q_Stock_AR    ] [ Prompt: 149.6 t/s | Generation: 78.0 t/s ] |  | 
+  [Q_v54_HQ_MTP  ] [ Prompt: 119.1 t/s | Generation: 71.6 t/s ] |  P1 Cache: hits=87739, misses=86933 (50.23% hit rate) |  PCIe H2D: 52382.69 MiB transferred vs 262008.00 MiB unpruned 6b (19.99% of unpruned, 5.00x reduction)
+  [Q_v54_BAL_MTP ] [ Prompt: 148.9 t/s | Generation: 100.2 t/s ] |  P1 Cache: hits=88240, misses=72416 (54.92% hit rate) |  PCIe H2D: 24353.87 MiB transferred vs 240984.00 MiB unpruned 6b (10.11% of unpruned, 9.90x reduction)
+  [Q_Stock_MTP   ] [ Prompt: 55.2 t/s | Generation: 21.7 t/s ] |  | 
+  [Q_v54_TRB_MTP ] [ Prompt: 177.6 t/s | Generation: 135.2 t/s ] |  P1 Cache: hits=91318, misses=74002 (55.24% hit rate) |  PCIe H2D: 129.46 MiB transferred vs 247980.00 MiB unpruned 6b (0.05% of unpruned, 1915.47x reduction)
+  [Q_v54_TRB_MTP ] [ Prompt: 183.0 t/s | Generation: 136.8 t/s ] |  P1 Cache: hits=93076, misses=72924 (56.07% hit rate) |  PCIe H2D: 128.05 MiB transferred vs 249000.00 MiB unpruned 6b (0.05% of unpruned, 1944.60x reduction)
+  [Q_Stock_MTP   ] [ Prompt: 56.4 t/s | Generation: 21.2 t/s ] |  | 
+  [Q_v54_BAL_MTP ] [ Prompt: 136.9 t/s | Generation: 95.4 t/s ] |  P1 Cache: hits=92666, misses=75326 (55.16% hit rate) |  PCIe H2D: 25709.08 MiB transferred vs 251988.00 MiB unpruned 6b (10.20% of unpruned, 9.80x reduction)
+  [Q_v54_HQ_MTP  ] [ Prompt: 124.8 t/s | Generation: 78.7 t/s ] |  P1 Cache: hits=77763, misses=81557 (48.81% hit rate) |  PCIe H2D: 48665.03 MiB transferred vs 238980.00 MiB unpruned 6b (20.36% of unpruned, 4.91x reduction)
+  [Q_Stock_AR    ] [ Prompt: 114.9 t/s | Generation: 78.4 t/s ] |  | 
+
+=== PART 3: Interleaved A-B-A-B End-to-End Generation — Inkling-2-Mini (-c 2048 -b 512 -ub 256 -n 256 --temp 0) ===
+
+-- Inkling Prompt: P1_Code --
+  [I_Stock_AR     ] [ Prompt: 161.7 t/s | Generation: 85.4 t/s ] |  | 
+  [I_v54_HQS4_n4  ] [ Prompt: 161.3 t/s | Generation: 112.0 t/s ] |  P1 Cache: hits=156832, misses=2144 (98.65% hit rate) |  PCIe H2D: 20704.35 MiB transferred vs 603612.00 MiB unpruned 6b (3.43% of unpruned, 29.15x reduction)
+  [I_v54_BAL_n4   ] [ Prompt: 182.6 t/s | Generation: 118.4 t/s ] |  P1 Cache: hits=167585, misses=5215 (96.98% hit rate) |  PCIe H2D: 13778.72 MiB transferred vs 656100.00 MiB unpruned 6b (2.10% of unpruned, 47.62x reduction)
+  [I_v54_FASTS4_n4] [ Prompt: 192.5 t/s | Generation: 134.0 t/s ] |  P1 Cache: hits=161789, misses=2179 (98.67% hit rate) |  PCIe H2D: 6289.53 MiB transferred vs 622566.00 MiB unpruned 6b (1.01% of unpruned, 98.98x reduction)
+  [I_Stock_DSp_n4 ] [ Prompt: 131.0 t/s | Generation: 102.6 t/s ] |  | 
+  [I_Stock_DSp_n7 ] [ Prompt: 145.0 t/s | Generation: 99.1 t/s ] |  | 
+  [I_v54_TRB_n4   ] [ Prompt: 156.8 t/s | Generation: 146.4 t/s ] |  P1 Cache: hits=157235, misses=2125 (98.67% hit rate) |  PCIe H2D: 42.45 MiB transferred vs 605070.00 MiB unpruned 6b (0.01% of unpruned, 14254.98x reduction)
+  [I_v54_TRB_n4   ] [ Prompt: 170.5 t/s | Generation: 124.2 t/s ] |  P1 Cache: hits=182012, misses=1156 (99.37% hit rate) |  PCIe H2D: 35.69 MiB transferred vs 695466.00 MiB unpruned 6b (0.01% of unpruned, 19488.30x reduction)
+  [I_Stock_DSp_n7 ] [ Prompt: 147.3 t/s | Generation: 98.0 t/s ] |  | 
+  [I_Stock_DSp_n4 ] [ Prompt: 139.9 t/s | Generation: 98.3 t/s ] |  | 
+  [I_v54_FASTS4_n4] [ Prompt: 189.3 t/s | Generation: 133.8 t/s ] |  P1 Cache: hits=161078, misses=2122 (98.70% hit rate) |  PCIe H2D: 6238.40 MiB transferred vs 619650.00 MiB unpruned 6b (1.01% of unpruned, 99.33x reduction)
+  [I_v54_BAL_n4   ] [ Prompt: 186.1 t/s | Generation: 124.8 t/s ] |  P1 Cache: hits=163677, misses=5283 (96.87% hit rate) |  PCIe H2D: 13619.35 MiB transferred vs 641520.00 MiB unpruned 6b (2.12% of unpruned, 47.10x reduction)
+  [I_v54_HQS4_n4  ] [ Prompt: 176.7 t/s | Generation: 115.2 t/s ] |  P1 Cache: hits=159120, misses=2160 (98.66% hit rate) |  PCIe H2D: 21005.92 MiB transferred vs 612360.00 MiB unpruned 6b (3.43% of unpruned, 29.15x reduction)
+  [I_Stock_AR     ] [ Prompt: 177.9 t/s | Generation: 88.4 t/s ] |  | 
+
+-- Inkling Prompt: P2_JSON --
+  [I_Stock_AR     ] [ Prompt: 191.6 t/s | Generation: 90.7 t/s ] |  | 
+  [I_v54_HQS4_n4  ] [ Prompt: 182.2 t/s | Generation: 76.8 t/s ] |  P1 Cache: hits=234083, misses=2461 (98.96% hit rate) |  PCIe H2D: 31095.34 MiB transferred vs 898128.00 MiB unpruned 6b (3.46% of unpruned, 28.88x reduction)
+  [I_v54_BAL_n4   ] [ Prompt: 202.1 t/s | Generation: 138.3 t/s ] |  P1 Cache: hits=148901, misses=6235 (95.98% hit rate) |  PCIe H2D: 12932.78 MiB transferred vs 589032.00 MiB unpruned 6b (2.20% of unpruned, 45.55x reduction)
+  [I_v54_FASTS4_n4] [ Prompt: 223.4 t/s | Generation: 120.0 t/s ] |  P1 Cache: hits=184251, misses=1221 (99.34% hit rate) |  PCIe H2D: 6853.41 MiB transferred vs 704214.00 MiB unpruned 6b (0.97% of unpruned, 102.75x reduction)
+  [I_Stock_DSp_n4 ] [ Prompt: 165.5 t/s | Generation: 93.0 t/s ] |  | 
+  [I_Stock_DSp_n7 ] [ Prompt: 156.4 t/s | Generation: 67.8 t/s ] |  | 
+  [I_v54_TRB_n4   ] [ Prompt: 234.3 t/s | Generation: 145.9 t/s ] |  P1 Cache: hits=155263, misses=2561 (98.38% hit rate) |  PCIe H2D: 40.66 MiB transferred vs 599238.00 MiB unpruned 6b (0.01% of unpruned, 14736.44x reduction)
+  [I_v54_TRB_n4   ] [ Prompt: 236.1 t/s | Generation: 151.8 t/s ] |  P1 Cache: hits=150926, misses=2674 (98.26% hit rate) |  PCIe H2D: 41.43 MiB transferred vs 583200.00 MiB unpruned 6b (0.01% of unpruned, 14078.44x reduction)
+  [I_Stock_DSp_n7 ] [ Prompt: 162.1 t/s | Generation: 69.2 t/s ] |  | 
+  [I_Stock_DSp_n4 ] [ Prompt: 157.8 t/s | Generation: 93.2 t/s ] |  | 
+  [I_v54_FASTS4_n4] [ Prompt: 219.4 t/s | Generation: 120.6 t/s ] |  P1 Cache: hits=184266, misses=1206 (99.35% hit rate) |  PCIe H2D: 6840.80 MiB transferred vs 704214.00 MiB unpruned 6b (0.97% of unpruned, 102.94x reduction)
+  [I_v54_BAL_n4   ] [ Prompt: 194.4 t/s | Generation: 132.5 t/s ] |  P1 Cache: hits=155255, misses=7177 (95.58% hit rate) |  PCIe H2D: 13780.28 MiB transferred vs 616734.00 MiB unpruned 6b (2.23% of unpruned, 44.75x reduction)
+  [I_v54_HQS4_n4  ] [ Prompt: 182.9 t/s | Generation: 100.7 t/s ] |  P1 Cache: hits=184259, misses=1213 (99.35% hit rate) |  PCIe H2D: 24112.98 MiB transferred vs 704214.00 MiB unpruned 6b (3.42% of unpruned, 29.20x reduction)
+  [I_Stock_AR     ] [ Prompt: 201.6 t/s | Generation: 90.7 t/s ] |  | 
+
+-- Inkling Prompt: P3_Tech --
+  [I_Stock_AR     ] [ Prompt: 199.2 t/s | Generation: 89.0 t/s ] |  | 
+  [I_v54_HQS4_n4  ] [ Prompt: 180.8 t/s | Generation: 69.0 t/s ] |  P1 Cache: hits=260283, misses=2373 (99.10% hit rate) |  PCIe H2D: 34364.98 MiB transferred vs 997272.00 MiB unpruned 6b (3.45% of unpruned, 29.02x reduction)
+  [I_v54_BAL_n4   ] [ Prompt: 202.8 t/s | Generation: 81.3 t/s ] |  P1 Cache: hits=255842, misses=5278 (97.98% hit rate) |  PCIe H2D: 19773.42 MiB transferred vs 991440.00 MiB unpruned 6b (1.99% of unpruned, 50.14x reduction)
+  [I_v54_FASTS4_n4] [ Prompt: 219.3 t/s | Generation: 75.8 t/s ] |  P1 Cache: hits=278108, misses=2212 (99.21% hit rate) |  PCIe H2D: 9853.98 MiB transferred vs 1064340.00 MiB unpruned 6b (0.93% of unpruned, 108.01x reduction)
+  [I_Stock_DSp_n4 ] [ Prompt: 160.5 t/s | Generation: 66.2 t/s ] |  | 
+  [I_Stock_DSp_n7 ] [ Prompt: 152.8 t/s | Generation: 44.1 t/s ] |  | 
+  [I_v54_TRB_n4   ] [ Prompt: 207.0 t/s | Generation: 86.3 t/s ] |  P1 Cache: hits=253848, misses=2280 (99.11% hit rate) |  PCIe H2D: 55.54 MiB transferred vs 972486.00 MiB unpruned 6b (0.01% of unpruned, 17508.35x reduction)
+  [I_v54_TRB_n4   ] [ Prompt: 212.8 t/s | Generation: 84.1 t/s ] |  P1 Cache: hits=259571, misses=2317 (99.12% hit rate) |  PCIe H2D: 57.30 MiB transferred vs 994356.00 MiB unpruned 6b (0.01% of unpruned, 17352.59x reduction)
+  [I_Stock_DSp_n7 ] [ Prompt: 159.0 t/s | Generation: 48.3 t/s ] |  | 
+  [I_Stock_DSp_n4 ] [ Prompt: 156.8 t/s | Generation: 63.9 t/s ] |  | 
+  [I_v54_FASTS4_n4] [ Prompt: 200.6 t/s | Generation: 82.5 t/s ] |  P1 Cache: hits=256105, misses=2327 (99.10% hit rate) |  PCIe H2D: 9137.06 MiB transferred vs 981234.00 MiB unpruned 6b (0.93% of unpruned, 107.39x reduction)
+  [I_v54_BAL_n4   ] [ Prompt: 189.2 t/s | Generation: 75.0 t/s ] |  P1 Cache: hits=269479, misses=4697 (98.29% hit rate) |  PCIe H2D: 20225.73 MiB transferred vs 1041012.00 MiB unpruned 6b (1.94% of unpruned, 51.47x reduction)
+  [I_v54_HQS4_n4  ] [ Prompt: 169.1 t/s | Generation: 65.5 t/s ] |  P1 Cache: hits=266527, misses=2273 (99.15% hit rate) |  PCIe H2D: 35076.01 MiB transferred vs 1020600.00 MiB unpruned 6b (3.44% of unpruned, 29.10x reduction)
+  [I_Stock_AR     ] [ Prompt: 196.3 t/s | Generation: 86.0 t/s ] |  | 
+
+=== PART 4: Generation Coherence Samples (first 25 lines of C++ AVL output) ===
+--- Coherence Sample: Qwen4 Q-HQ+MTP ---
+  
+  
+  Loading model... 
+  
+  ▄▄ ▄▄
+  ██ ██
+  ██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+  ██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+  ██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                      ██    ██
+                                      ▀▀    ▀▀
+  
+  build      : b1-04a0341
+  model      : E:\codec-llm\models\Qwen4-35B-A3B-UD-Q4_K_M\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+  ftype      : Q4_K - Medium
+  modalities : text
+  
+  available commands:
+    /exit or Ctrl+C     stop or exit
+    /regen              regenerate the last response
+    /clear              clear the chat history
+    /read <file>        add a text file
+    /glob <pattern>     add text files using globbing pattern
+  
+  
+  
+  > Write a complete C++ implementation of a self-balancing AVL tree with insert, delete, rotations, and in-order traversal. Output code directly without preamble.
+  ```cpp
+--- Coherence Sample: Qwen4 Q-BAL-S4+MTP ---
+  
+  
+  Loading model... 
+  
+  ▄▄ ▄▄
+  ██ ██
+  ██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+  ██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+  ██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                      ██    ██
+                                      ▀▀    ▀▀
+  
+  build      : b1-04a0341
+  model      : E:\codec-llm\models\Qwen4-35B-A3B-UD-Q4_K_M\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+  ftype      : Q4_K - Medium
+  modalities : text
+  
+  available commands:
+    /exit or Ctrl+C     stop or exit
+    /regen              regenerate the last response
+    /clear              clear the chat history
+    /read <file>        add a text file
+    /glob <pattern>     add text files using globbing pattern
+  
+  
+  
+  > Write a complete C++ implementation of a self-balancing AVL tree with insert, delete, rotations, and in-order traversal. Output code directly without preamble.
+  ```cpp
+--- Coherence Sample: Inkling I-HQ-S4+DSp ---
+  
+  
+  Loading model... 
+  
+  ▄▄ ▄▄
+  ██ ██
+  ██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+  ██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+  ██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                      ██    ██
+                                      ▀▀    ▀▀
+  
+  build      : b1-04a0341
+  model      : E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf
+  ftype      : Q4_K - Medium
+  modalities : text
+  
+  available commands:
+    /exit or Ctrl+C     stop or exit
+    /regen              regenerate the last response
+    /clear              clear the chat history
+    /read <file>        add a text file
+    /glob <pattern>     add text files using globbing pattern
+  
+  
+  
+  > Write a complete C++ implementation of a self-balancing AVL tree with insert, delete, rotations, and in-order traversal. Output code directly without preamble.
+  ```cpp
+--- Coherence Sample: Inkling I-FAST-S4+DSp ---
+  
+  
+  Loading model... 
+  
+  ▄▄ ▄▄
+  ██ ██
+  ██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+  ██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+  ██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                      ██    ██
+                                      ▀▀    ▀▀
+  
+  build      : b1-04a0341
+  model      : E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf
+  ftype      : Q4_K - Medium
+  modalities : text
+  
+  available commands:
+    /exit or Ctrl+C     stop or exit
+    /regen              regenerate the last response
+    /clear              clear the chat history
+    /read <file>        add a text file
+    /glob <pattern>     add text files using globbing pattern
+  
+  
+  
+  > Write a complete C++ implementation of a self-balancing AVL tree with insert, delete, rotations, and in-order traversal. Output code directly without preamble.
+  ```cpp
+
+=== PART 4B: Actual Generated C++ Code Excerpts (lines 28-60, post-banner) ===
+--- Qwen4 Q-HQ+MTP (KLD 0.0461) ---
+  ```cpp
+  #include <iostream>
+  #include <algorithm>
+  
+  class AVLTree {
+  private:
+      struct Node {
+          int key;
+          int height;
+          Node* left;
+          Node* right;
+  
+          Node(int k) : key(k), height(1), left(nullptr), right(nullptr) {}
+      };
+  
+      Node* root;
+  
+      // ---------- Height helpers ----------
+      static int height(Node* n) {
+          return n ? n->height : 0;
+      }
+  
+      static int maxInt(int a, int b) {
+          return (a > b) ? a : b;
+      }
+  
+      int balanceFactor(Node* n) const {
+          return n ? height(n->left) - height(n->right) : 0;
+--- Qwen4 Q-BAL-S4+MTP (KLD 0.0667) ---
+  ```cpp
+  #include <algorithm>
+  #include <iostream>
+  #include <string>
+  
+  class AVLTree {
+  private:
+      struct Node {
+          int key;
+          int height;
+          Node* left;
+          Node* right;
+  
+          explicit Node(int k) : key(k), height(1), left(nullptr), right(nullptr) {}
+      };
+  
+      Node* root;
+  
+      static int height(Node* n) { return n ? n->height : 0; }
+  
+      static int balanceFactor(Node* n) { return n ? height(n->left) - height(n->right) : 0; }
+  
+      static void updateHeight(Node* n) {
+          n->height = 1 + std::max(height(n->left), height(n->right));
+      }
+  
+      // Rotate subtree rooted at y to the right.
+      static Node* rotateRight(Node*
+--- Inkling I-HQ-S4+DSp (KLD 0.0109) ---
+  ```cpp
+  #include <iostream>
+  #include <vector>
+  #include <algorithm>
+  #include <stdexcept>
+  
+  template <typename T>
+  class AVLTree {
+  private:
+      struct Node {
+          T data;
+          Node* left;
+          Node* right;
+          int height;
+  
+          Node(const T& value) : data(value), left(nullptr), right(nullptr), height(1) {}
+      };
+  
+      Node* root;
+  
+      int height(Node* node) const {
+          return node ? node->height : 0;
+      }
+  
+      int balanceFactor(Node* node) const {
+          return node ? height(node->left) - height(node->right) : 0;
+      }
+  
+--- Inkling I-FAST-S4+DSp (KLD 0.0143) ---
+  ```cpp
+  #include <iostream>
+  #include <vector>
+  #include <algorithm>
+  #include <stdexcept>
+  
+  template <typename T>
+  class AVLTree {
+  private:
+      struct Node {
+          T data;
+          Node* left;
+          Node* right;
+          int height;
+  
+          Node(const T& value) : data(value), left(nullptr), right(nullptr), height(1) {}
+      };
+  
+      Node* root;
+  
+      int height(Node* node) const {
+          return node ? node->height : 0;
+      }
+  
+      int max(int a, int b) const {
+          return (a > b) ? a : b;
+      }
+  

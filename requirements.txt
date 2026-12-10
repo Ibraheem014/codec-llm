@@ -1,0 +1,9 @@
+# Install PyTorch first, matching your CUDA driver, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu130
+numpy
+safetensors
+transformers>=5.0
+huggingface_hub
+pyarrow          # tools/fetch_wikitext.py
+gguf             # tools/convert_cmoe.py
+# PyNvVideoCodec # only for exp/e1_nvdec.py (NVDEC/NVENC experiment)

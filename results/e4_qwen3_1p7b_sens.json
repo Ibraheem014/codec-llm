@@ -1,0 +1,73 @@
+{
+ "model": "E:/codec-llm/models/Qwen3-1.7B",
+ "G": 128,
+ "results": [
+  {
+   "mode": "bf16",
+   "ppl": 20.87487217471359,
+   "kld": 0.0,
+   "top1": 1.0,
+   "avg_bits": 0.0
+  },
+  {
+   "mode": "adaptive",
+   "levels": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "lam": 0.002,
+   "sensfile": "E:/codec-llm/results/sens_qwen3_1p7b.json",
+   "ppl": 20.497293835604737,
+   "kld": 0.04385888582334024,
+   "top1": 0.9105571847507331,
+   "avg_bits": 3.710535067177954
+  },
+  {
+   "mode": "adaptive",
+   "levels": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "lam": 0.005,
+   "sensfile": "E:/codec-llm/results/sens_qwen3_1p7b.json",
+   "ppl": 20.243024299784576,
+   "kld": 0.08451195884193727,
+   "top1": 0.875733137829912,
+   "avg_bits": 3.075902146952493
+  },
+  {
+   "mode": "adaptive",
+   "levels": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "lam": 0.01,
+   "sensfile": "E:/codec-llm/results/sens_qwen3_1p7b.json",
+   "ppl": 19.527449614344803,
+   "kld": 0.15937945896346314,
+   "top1": 0.821236559139785,
+   "avg_bits": 2.593793892434665
+  },
+  {
+   "mode": "adaptive",
+   "levels": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "lam": 0.02,
+   "sensfile": "E:/codec-llm/results/sens_qwen3_1p7b.json",
+   "ppl": 20.389392576256387,
+   "kld": 0.3270458513224463,
+   "top1": 0.760386119257087,
+   "avg_bits": 2.1324039016451155
+  }
+ ]
+}

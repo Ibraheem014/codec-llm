@@ -1,0 +1,422 @@
+========================================================================
+0. Pre-Flight GPU State & Paths
+========================================================================
+nvidia-smi idle: 1078 MiB, 14900 MiB, 1 %
+CODEC_MOE_PATH: E:\codec-llm\models\Inkling-2-Mini.cmoe (exists=True)
+MODEL_UDQ4: E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf (exists=True)
+REF_LOGITS: E:\codec-llm\results\inkling2_ref.logits (exists=True)
+
+
+========================================================================
+A1: Stock UD-Q4_K_M -ncmoe 4 (r=3)
+========================================================================
+pre-GPU: 1078 MiB, 14900 MiB, 1 % | peak_VRAM: 15533 MiB | wall: 12.24s | rc=0
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-bench.exe -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -p 512 -n 128 -ngl 99 -ncmoe 4 -r 3
+--- STDOUT ---
+| model                          |       size |     params | backend    | ngl |  n_cpu_moe |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ---------: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          4 |           pp512 |      2477.87 ± 44.71 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          4 |           tg128 |         87.42 ± 0.43 |
+
+build: 04a0341 (1)
+
+--- STDERR ---
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+
+
+========================================================================
+A1b: Stock UD-Q4_K_M -ncmoe 3 (r=3)
+========================================================================
+pre-GPU: 1078 MiB, 14900 MiB, 0 % | peak_VRAM: 15707 MiB | wall: 12.18s | rc=0
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-bench.exe -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -p 512 -n 128 -ngl 99 -ncmoe 3 -r 3
+--- STDOUT ---
+| model                          |       size |     params | backend    | ngl |  n_cpu_moe |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ---------: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |           pp512 |     2709.29 ± 104.83 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |           tg128 |         90.82 ± 0.73 |
+
+build: 04a0341 (1)
+
+--- STDERR ---
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+
+
+========================================================================
+B1: codec_moe_cuda v2 lam=0.0040 (r=3)
+========================================================================
+pre-GPU: 910 MiB, 15068 MiB, 1 % | peak_VRAM: 15785 MiB | wall: 33.16s | rc=0
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-bench.exe -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -p 512 -n 128 -ngl 99 -r 3
+--- STDOUT ---
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           pp512 |      132.42 ± 101.79 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           tg128 |         72.22 ± 3.26 |
+
+build: 04a0341 (1)
+
+--- STDERR ---
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+codec_moe_cuda v2 (GPU-driven CUDA-graph fast path): loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=0.00400, VRAM P0=5832.00 MiB, meta=992.25 MiB, P1+P2-cache=2765/6144 slots (5249.18 MiB), mapped DDR5 P1+P2=11664.00 MiB)
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_p2_cache=5249.18 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 98304
+  RDO levels: L0=16.45% (447152433), L1=21.47% (583605200), L2=40.59% (1103079350), L3=21.49% (584072009) | avg=3.342 bits
+  PCIe H2D: 438784.55 MiB transferred vs 2985984.00 MiB unpruned 6b (14.69% of unpruned, 6.81x reduction)
+  P1 Cache: hits=525737, misses=260695 (66.85% hit rate)
+    Loop pass 0: hits=123716, misses=72892 (62.93% hit rate)
+    Loop pass 1: hits=148005, misses=48603 (75.28% hit rate)
+    Loop pass 2: hits=148105, misses=48503 (75.33% hit rate)
+================================
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_p2_cache=5249.18 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 18480
+  RDO levels: L0=16.30% (83263760), L1=21.36% (109123895), L2=40.68% (207833390), L3=21.67% (110713995) | avg=3.354 bits
+  PCIe H2D: 4521.13 MiB transferred vs 561330.00 MiB unpruned 6b (0.81% of unpruned, 124.16x reduction)
+  P1 Cache: hits=145025, misses=2815 (98.10% hit rate)
+    Loop pass 0: hits=36567, misses=393 (98.94% hit rate)
+    Loop pass 1: hits=36687, misses=273 (99.26% hit rate)
+    Loop pass 2: hits=36641, misses=319 (99.14% hit rate)
+================================
+
+
+========================================================================
+A2: Stock UD-Q4_K_M -ncmoe 4 (r=3)
+========================================================================
+pre-GPU: 1211 MiB, 14767 MiB, 3 % | peak_VRAM: 15524 MiB | wall: 13.00s | rc=0
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-bench.exe -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -p 512 -n 128 -ngl 99 -ncmoe 4 -r 3
+--- STDOUT ---
+| model                          |       size |     params | backend    | ngl |  n_cpu_moe |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ---------: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          4 |           pp512 |      2275.74 ± 37.45 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          4 |           tg128 |         78.16 ± 2.34 |
+
+build: 04a0341 (1)
+
+--- STDERR ---
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+
+
+========================================================================
+A2b: Stock UD-Q4_K_M -ncmoe 3 (r=3)
+========================================================================
+pre-GPU: 1122 MiB, 14856 MiB, 1 % | peak_VRAM: 15800 MiB | wall: 12.76s | rc=0
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-bench.exe -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -p 512 -n 128 -ngl 99 -ncmoe 3 -r 3
+--- STDOUT ---
+| model                          |       size |     params | backend    | ngl |  n_cpu_moe |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ---------: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |           pp512 |      2519.37 ± 34.33 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |           tg128 |         84.35 ± 0.94 |
+
+build: 04a0341 (1)
+
+--- STDERR ---
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+
+
+========================================================================
+B2: codec_moe_cuda v2 lam=0.0040 (r=3)
+========================================================================
+pre-GPU: 1088 MiB, 14890 MiB, 1 % | peak_VRAM: 15812 MiB | wall: 30.78s | rc=0
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-bench.exe -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -p 512 -n 128 -ngl 99 -r 3
+--- STDOUT ---
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           pp512 |       140.69 ± 27.06 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           tg128 |         69.88 ± 0.24 |
+
+build: 04a0341 (1)
+
+--- STDERR ---
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+codec_moe_cuda v2 (GPU-driven CUDA-graph fast path): loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=0.00400, VRAM P0=5832.00 MiB, meta=992.25 MiB, P1+P2-cache=2765/6144 slots (5249.18 MiB), mapped DDR5 P1+P2=11664.00 MiB)
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_p2_cache=5249.18 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 98304
+  RDO levels: L0=16.45% (447152433), L1=21.47% (583605200), L2=40.59% (1103079350), L3=21.49% (584072009) | avg=3.342 bits
+  PCIe H2D: 349619.12 MiB transferred vs 2985984.00 MiB unpruned 6b (11.71% of unpruned, 8.54x reduction)
+  P1 Cache: hits=561496, misses=224936 (71.40% hit rate)
+    Loop pass 0: hits=142516, misses=54092 (72.49% hit rate)
+    Loop pass 1: hits=162629, misses=33979 (82.72% hit rate)
+    Loop pass 2: hits=178405, misses=18203 (90.74% hit rate)
+================================
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_p2_cache=5249.18 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 18480
+  RDO levels: L0=16.30% (83263760), L1=21.36% (109123895), L2=40.68% (207833390), L3=21.67% (110713995) | avg=3.354 bits
+  PCIe H2D: 4513.93 MiB transferred vs 561330.00 MiB unpruned 6b (0.80% of unpruned, 124.36x reduction)
+  P1 Cache: hits=145071, misses=2769 (98.13% hit rate)
+    Loop pass 0: hits=36714, misses=246 (99.33% hit rate)
+    Loop pass 1: hits=36791, misses=169 (99.54% hit rate)
+    Loop pass 2: hits=36730, misses=230 (99.38% hit rate)
+================================
+
+
+========================================================================
+C1: codec_moe_cuda v2 lam=0.0040 (r=5)
+========================================================================
+pre-GPU: 946 MiB, 15032 MiB, 5 % | peak_VRAM: 15846 MiB | wall: 45.00s | rc=0
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-bench.exe -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -p 512 -n 128 -ngl 99 -r 5
+--- STDOUT ---
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           pp512 |       132.30 ± 67.91 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           tg128 |         72.23 ± 2.66 |
+
+build: 04a0341 (1)
+
+--- STDERR ---
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+codec_moe_cuda v2 (GPU-driven CUDA-graph fast path): loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=0.00400, VRAM P0=5832.00 MiB, meta=992.25 MiB, P1+P2-cache=2765/6144 slots (5249.18 MiB), mapped DDR5 P1+P2=11664.00 MiB)
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_p2_cache=5249.18 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 147456
+  RDO levels: L0=16.44% (670399294), L1=21.47% (875231099), L2=40.60% (1655058413), L3=21.49% (876174682) | avg=3.343 bits
+  PCIe H2D: 523222.35 MiB transferred vs 4478976.00 MiB unpruned 6b (11.68% of unpruned, 8.56x reduction)
+  P1 Cache: hits=866522, misses=313126 (73.46% hit rate)
+    Loop pass 0: hits=212401, misses=82511 (72.02% hit rate)
+    Loop pass 1: hits=244111, misses=50801 (82.77% hit rate)
+    Loop pass 2: hits=242579, misses=52333 (82.25% hit rate)
+================================
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_p2_cache=5249.18 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 30768
+  RDO levels: L0=16.74% (142376105), L1=21.64% (184094826), L2=40.34% (343196810), L3=21.28% (181005923) | avg=3.323 bits
+  PCIe H2D: 8271.28 MiB transferred vs 934578.00 MiB unpruned 6b (0.89% of unpruned, 112.99x reduction)
+  P1 Cache: hits=240774, misses=5370 (97.82% hit rate)
+    Loop pass 0: hits=60830, misses=706 (98.85% hit rate)
+    Loop pass 1: hits=61148, misses=388 (99.37% hit rate)
+    Loop pass 2: hits=61058, misses=478 (99.22% hit rate)
+================================
+
+
+========================================================================
+C2: codec_moe_cuda v2 lam=0.0050 (r=5)
+========================================================================
+pre-GPU: 1105 MiB, 14873 MiB, 1 % | peak_VRAM: 15852 MiB | wall: 68.74s | rc=0
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-bench.exe -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -p 512 -n 128 -ngl 99 -r 5
+--- STDOUT ---
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           pp512 |        81.86 ± 83.90 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           tg128 |         75.78 ± 1.05 |
+
+build: 04a0341 (1)
+
+--- STDERR ---
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+codec_moe_cuda v2 (GPU-driven CUDA-graph fast path): loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=0.00500, VRAM P0=5832.00 MiB, meta=992.25 MiB, P1+P2-cache=2765/6144 slots (5249.18 MiB), mapped DDR5 P1+P2=11664.00 MiB)
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_p2_cache=5249.18 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 147456
+  RDO levels: L0=18.03% (735155863), L1=23.07% (940454021), L2=40.79% (1663033593), L3=18.11% (738220011) | avg=3.179 bits
+  PCIe H2D: 1164445.25 MiB transferred vs 4478976.00 MiB unpruned 6b (26.00% of unpruned, 3.85x reduction)
+  P1 Cache: hits=384497, misses=795151 (32.59% hit rate)
+    Loop pass 0: hits=70828, misses=224084 (24.02% hit rate)
+    Loop pass 1: hits=100638, misses=194274 (34.12% hit rate)
+    Loop pass 2: hits=102109, misses=192803 (34.62% hit rate)
+================================
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_p2_cache=5249.18 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 30768
+  RDO levels: L0=18.34% (156047067), L1=23.23% (197585269), L2=40.49% (344404389), L3=17.94% (152636939) | avg=3.161 bits
+  PCIe H2D: 6783.42 MiB transferred vs 934578.00 MiB unpruned 6b (0.73% of unpruned, 137.77x reduction)
+  P1 Cache: hits=241299, misses=4845 (98.03% hit rate)
+    Loop pass 0: hits=60919, misses=617 (99.00% hit rate)
+    Loop pass 1: hits=61182, misses=354 (99.42% hit rate)
+    Loop pass 2: hits=61102, misses=434 (99.29% hit rate)
+================================
+
+
+========================================================================
+C3: codec_moe_cuda v2 lam=10.0 diagnostic ceiling (r=3)
+========================================================================
+pre-GPU: 977 MiB, 15001 MiB, 1 % | peak_VRAM: 15820 MiB | wall: 10.39s | rc=0
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-bench.exe -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -p 512 -n 128 -ngl 99 -r 3
+--- STDOUT ---
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           pp512 |      2990.59 ± 62.12 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           tg128 |        106.69 ± 1.76 |
+
+build: 04a0341 (1)
+
+--- STDERR ---
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+codec_moe_cuda v2 (GPU-driven CUDA-graph fast path): loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=10.00000, VRAM P0=5832.00 MiB, meta=992.25 MiB, P1+P2-cache=2765/6144 slots (5249.18 MiB), mapped DDR5 P1+P2=11664.00 MiB)
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_p2_cache=5249.18 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 98304
+  RDO levels: L0=99.61% (2707191007), L1=0.38% (10345070), L2=0.01% (368686), L3=0.00% (4229) | avg=0.008 bits
+  PCIe H2D: 27.05 MiB transferred vs 2985984.00 MiB unpruned 6b (0.00% of unpruned, 110383.15x reduction)
+  P1 Cache: hits=517028, misses=269404 (65.74% hit rate)
+    Loop pass 0: hits=114731, misses=81877 (58.36% hit rate)
+    Loop pass 1: hits=140484, misses=56124 (71.45% hit rate)
+    Loop pass 2: hits=140594, misses=56014 (71.51% hit rate)
+================================
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_p2_cache=5249.18 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 18480
+  RDO levels: L0=99.60% (508892834), L1=0.39% (1969614), L2=0.01% (71807), L3=0.00% (785) | avg=0.008 bits
+  PCIe H2D: 0.11 MiB transferred vs 561330.00 MiB unpruned 6b (0.00% of unpruned, 4960534.37x reduction)
+  P1 Cache: hits=125503, misses=22337 (84.89% hit rate)
+    Loop pass 0: hits=29999, misses=6961 (81.17% hit rate)
+    Loop pass 1: hits=31067, misses=5893 (84.06% hit rate)
+    Loop pass 2: hits=30843, misses=6117 (83.45% hit rate)
+================================
+
+
+========================================================================
+D1: KLD codec_moe_cuda v2 lam=0.0040 (8 chunks, c=512)
+========================================================================
+pre-GPU: 977 MiB, 15001 MiB, 1 % | peak_VRAM: 977 MiB | wall: 0.13s | rc=1
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-perplexity.exe --kl-divergence -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -f E:\codec-llm\data\wiki.test.raw -c 512 --chunks 8 -ngl 99 --logits-file E:\codec-llm\results\inkling2_ref.logits
+--- STDOUT ---
+
+--- STDERR ---
+error: invalid argument: --logits-file
+
+
+========================================================================
+D2: KLD codec_moe_cuda v2 lam=0.0050 (8 chunks, c=512)
+========================================================================
+pre-GPU: 977 MiB, 15001 MiB, 1 % | peak_VRAM: 977 MiB | wall: 0.14s | rc=1
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-perplexity.exe --kl-divergence -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -f E:\codec-llm\data\wiki.test.raw -c 512 --chunks 8 -ngl 99 --logits-file E:\codec-llm\results\inkling2_ref.logits
+--- STDOUT ---
+
+--- STDERR ---
+error: invalid argument: --logits-file
+
+
+========================================================================
+E1: llama-completion.exe lam=0.0040 (-n 128 --temp 0)
+========================================================================
+pre-GPU: 977 MiB, 15001 MiB, 1 % | peak_VRAM: 15861 MiB | wall: 20.19s | rc=3221226505
+CMD: E:\codec-llm\llamacpp-src\build\bin\llama-completion.exe -m E:\codec-llm\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-UD-Q4_K_M.gguf -ngl 99 -p Explain the significance of wavelets and rate-distortion optimization in compression: -n 128 --temp 0
+--- STDOUT ---
+
+--- STDERR ---
+0.00.035.256 I llama_completion: llama backend init
+0.00.035.264 I llama_completion: load the model and apply lora adapter, if any
+0.00.857.350 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.00.876.332 W model has unused tensor blk.0.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.876.347 W model has unused tensor blk.0.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.876.390 W model has unused tensor blk.0.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.876.402 W model has unused tensor blk.0.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.876.598 W model has unused tensor blk.1.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.876.610 W model has unused tensor blk.1.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.876.648 W model has unused tensor blk.1.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.876.660 W model has unused tensor blk.1.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.876.851 W model has unused tensor blk.2.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.876.863 W model has unused tensor blk.2.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.876.902 W model has unused tensor blk.2.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.876.914 W model has unused tensor blk.2.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.877.102 W model has unused tensor blk.3.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.877.114 W model has unused tensor blk.3.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.877.153 W model has unused tensor blk.3.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.877.165 W model has unused tensor blk.3.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.877.352 W model has unused tensor blk.4.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.877.364 W model has unused tensor blk.4.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.877.403 W model has unused tensor blk.4.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.877.415 W model has unused tensor blk.4.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.877.644 W model has unused tensor blk.5.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.877.656 W model has unused tensor blk.5.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.877.695 W model has unused tensor blk.5.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.877.707 W model has unused tensor blk.5.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.877.897 W model has unused tensor blk.6.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.877.909 W model has unused tensor blk.6.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.877.958 W model has unused tensor blk.6.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.877.973 W model has unused tensor blk.6.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.878.170 W model has unused tensor blk.7.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.878.183 W model has unused tensor blk.7.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.878.223 W model has unused tensor blk.7.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.878.235 W model has unused tensor blk.7.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.878.418 W model has unused tensor blk.8.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.878.434 W model has unused tensor blk.8.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.878.475 W model has unused tensor blk.8.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.878.488 W model has unused tensor blk.8.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.878.694 W model has unused tensor blk.9.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.878.706 W model has unused tensor blk.9.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.878.746 W model has unused tensor blk.9.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.878.758 W model has unused tensor blk.9.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.878.952 W model has unused tensor blk.10.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.878.964 W model has unused tensor blk.10.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.879.005 W model has unused tensor blk.10.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.879.017 W model has unused tensor blk.10.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.879.247 W model has unused tensor blk.11.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.879.260 W model has unused tensor blk.11.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.879.299 W model has unused tensor blk.11.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.879.311 W model has unused tensor blk.11.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.879.502 W model has unused tensor blk.12.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.879.514 W model has unused tensor blk.12.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.879.550 W model has unused tensor blk.12.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.879.562 W model has unused tensor blk.12.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.879.756 W model has unused tensor blk.13.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.879.767 W model has unused tensor blk.13.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.879.808 W model has unused tensor blk.13.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.879.820 W model has unused tensor blk.13.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.880.007 W model has unused tensor blk.14.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.880.018 W model has unused tensor blk.14.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.880.058 W model has unused tensor blk.14.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.880.070 W model has unused tensor blk.14.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.880.263 W model has unused tensor blk.15.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.880.276 W model has unused tensor blk.15.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.880.318 W model has unused tensor blk.15.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.880.330 W model has unused tensor blk.15.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.880.535 W model has unused tensor blk.16.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.880.548 W model has unused tensor blk.16.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.880.591 W model has unused tensor blk.16.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.880.604 W model has unused tensor blk.16.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.880.861 W model has unused tensor blk.17.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.880.874 W model has unused tensor blk.17.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.880.922 W model has unused tensor blk.17.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.880.935 W model has unused tensor blk.17.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.881.166 W model has unused tensor blk.18.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.881.182 W model has unused tensor blk.18.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.881.227 W model has unused tensor blk.18.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.881.240 W model has unused tensor blk.18.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.881.460 W model has unused tensor blk.19.ffn_gate_up_exps.weight (size = 382205952 bytes) -- ignoring
+0.00.881.474 W model has unused tensor blk.19.ffn_gate_up_exps.scale (size = 512 bytes) -- ignoring
+0.00.881.520 W model has unused tensor blk.19.ffn_down_exps.weight (size = 191102976 bytes) -- ignoring
+0.00.881.534 W model has unused tensor blk.19.ffn_down_exps.scale (size = 512 bytes) -- ignoring
+0.00.881.752 W model has unused tensor blk.20.ffn_gate_up_exps.weight (size = 467140608 bytes) -- ignoring
+0.00.881.804 W model has unused tensor blk.20.ffn_down_exps.weight (size = 360972288 bytes) -- ignoring
+0.00.882.029 W model has unused tensor blk.21.ffn_gate_up_exps.weight (size = 467140608 bytes) -- ignoring
+0.00.882.081 W model has unused tensor blk.21.ffn_down_exps.weight (size = 360972288 bytes) -- ignoring
+0.00.882.312 W model has unused tensor blk.22.ffn_gate_up_exps.weight (size = 467140608 bytes) -- ignoring
+0.00.882.365 W model has unused tensor blk.22.ffn_down_exps.weight (size = 360972288 bytes) -- ignoring
+0.00.882.655 W model has unused tensor blk.23.ffn_gate_up_exps.weight (size = 467140608 bytes) -- ignoring
+0.00.882.712 W model has unused tensor blk.23.ffn_down_exps.weight (size = 360972288 bytes) -- ignoring
+codec_moe_cuda v2 (GPU-driven CUDA-graph fast path): loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=0.00400, VRAM P0=5832.00 MiB, meta=992.25 MiB, P1+P2-cache=0/6144 slots (0.00 MiB), mapped DDR5 P1+P2=11664.00 MiB)
+0.08.542.881 I cmn          init: llama threadpool init, n_threads = 8
+0.08.967.200 I llama_completion: chat template is available, enabling conversation mode (disable it with -no-cnv)
+0.08.967.204 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+

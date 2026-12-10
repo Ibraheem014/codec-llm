@@ -1,0 +1,86 @@
+=== A1: Stock UD-Q4_K_M -ncmoe 3 ===  
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+| model                          |       size |     params | backend    | ngl |  n_cpu_moe |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ---------: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |           pp512 |      2228.79 ± 27.93 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |           tg128 |         69.93 ± 2.83 |
+
+build: 04a0341 (1)
+=== B1: codec_moe_cuda lam=0.0040 ===  
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+codec_moe_cuda: loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=0.00400, VRAM P0=5832.00 MiB, meta=992.25 MiB, P1-cache=2723/3072 slots (5169.45 MiB), RAM P1+P2=11664.00 MiB)
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           pp512 |        158.06 ± 1.11 |
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_cache=5169.45 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 98304
+  RDO levels: L0=16.45% (447082880), L1=21.47% (583577184), L2=40.59% (1103144838), L3=21.49% (584104090) | avg=3.342 bits
+  PCIe H2D: 50265.94 MiB transferred vs 246341.25 MiB unpruned 6b (20.41% of unpruned, 4.90x reduction)
+  P1 Cache: hits=781718, misses=4714 (99.40% hit rate)
+    Loop pass 0: hits=194470, misses=2138 (98.91% hit rate)
+    Loop pass 1: hits=196345, misses=263 (99.87% hit rate)
+    Loop pass 2: hits=196447, misses=161 (99.92% hit rate)
+================================
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           tg128 |         19.66 ± 0.53 |
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_cache=5169.45 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 18480
+  RDO levels: L0=16.29% (83214262), L1=21.35% (109085510), L2=40.69% (207878220), L3=21.68% (110757048) | avg=3.355 bits
+  PCIe H2D: 60960.10 MiB transferred vs 561330.00 MiB unpruned 6b (10.86% of unpruned, 9.21x reduction)
+  P1 Cache: hits=147736, misses=104 (99.93% hit rate)
+    Loop pass 0: hits=36932, misses=28 (99.92% hit rate)
+    Loop pass 1: hits=36945, misses=15 (99.96% hit rate)
+    Loop pass 2: hits=36944, misses=16 (99.96% hit rate)
+================================
+
+build: 04a0341 (1)
+=== A2: Stock UD-Q4_K_M -ncmoe 3 ===  
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+| model                          |       size |     params | backend    | ngl |  n_cpu_moe |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ---------: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |           pp512 |      2311.49 ± 45.62 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          3 |           tg128 |         75.19 ± 0.66 |
+
+build: 04a0341 (1)
+=== B2: codec_moe_cuda lam=0.0040 ===  
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+codec_moe_cuda: loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=0.00400, VRAM P0=5832.00 MiB, meta=992.25 MiB, P1-cache=2723/3072 slots (5169.45 MiB), RAM P1+P2=11664.00 MiB)
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           pp512 |        160.11 ± 0.97 |
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_cache=5169.45 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 98304
+  RDO levels: L0=16.45% (447109250), L1=21.47% (583590326), L2=40.59% (1103114229), L3=21.49% (584095187) | avg=3.342 bits
+  PCIe H2D: 50254.38 MiB transferred vs 246383.02 MiB unpruned 6b (20.40% of unpruned, 4.90x reduction)
+  P1 Cache: hits=781820, misses=4612 (99.41% hit rate)
+    Loop pass 0: hits=194500, misses=2108 (98.93% hit rate)
+    Loop pass 1: hits=196344, misses=264 (99.87% hit rate)
+    Loop pass 2: hits=196454, misses=154 (99.92% hit rate)
+================================
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           tg128 |         19.89 ± 0.68 |
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_cache=5169.45 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 18480
+  RDO levels: L0=16.33% (83431760), L1=21.38% (109258657), L2=40.65% (207691025), L3=21.64% (110553598) | avg=3.352 bits
+  PCIe H2D: 60848.00 MiB transferred vs 561330.00 MiB unpruned 6b (10.84% of unpruned, 9.23x reduction)
+  P1 Cache: hits=147736, misses=104 (99.93% hit rate)
+    Loop pass 0: hits=36933, misses=27 (99.93% hit rate)
+    Loop pass 1: hits=36947, misses=13 (99.96% hit rate)
+    Loop pass 2: hits=36942, misses=18 (99.95% hit rate)
+================================
+
+build: 04a0341 (1)

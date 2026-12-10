@@ -1,0 +1,27 @@
+=== q4g32 lambda=0
+ppl: full-window 12.6508 (n=8184)   second-half 11.0466 (n=4096)   ctx=1024 chunks=8 fmt=q4g32 lm=q8
+ref: kld(all)=0.041006 top1(all)=0.9175 kld(half)=0.038322 top1(half)=0.9236  (n=8184/4096)
+=== bp6g128 lambda=0
+ppl: full-window 12.5562 (n=8184)   second-half 10.9060 (n=4096)   ctx=1024 chunks=8 fmt=bp6g128 lm=bp6g128
+avg_bits=5.9998 (body 5.9997)  hist L0/L1/L2/L3 = 582330/14831/38203/7273565724 (0.0%/0.0%/0.0%/100.0%)
+ref: kld(all)=0.019158 top1(all)=0.9427 kld(half)=0.020179 top1(half)=0.9495  (n=8184/4096)
+=== bp6g128 lambda=0.002
+=== bp6g128 lambda=0.005
+=== bp6g128 lambda=0.01
+=== bp6g128 lambda=0.02
+=== bp6g128 lambda=0.002
+ppl: full-window 12.6769 (n=8184)   second-half 11.0034 (n=4096)   ctx=1024 chunks=8 fmt=bp6g128 lm=bp6g128
+avg_bits=3.7823 (body 3.8055)  hist L0/L1/L2/L3 = 1201413879/1010712214/2986289736/2075785259 (16.5%/13.9%/41.1%/28.5%)
+ref: kld(all)=0.046218 top1(all)=0.9073 kld(half)=0.045013 top1(half)=0.9126  (n=8184/4096)
+=== bp6g128 lambda=0.005
+ppl: full-window 13.0863 (n=8184)   second-half 11.3637 (n=4096)   ctx=1024 chunks=8 fmt=bp6g128 lm=bp6g128
+avg_bits=3.1399 (body 3.1662)  hist L0/L1/L2/L3 = 1660187116/1359321281/3166991390/1087701301 (22.8%/18.7%/43.5%/15.0%)
+ref: kld(all)=0.098819 top1(all)=0.8639 kld(half)=0.091247 top1(half)=0.8770  (n=8184/4096)
+=== bp6g128 lambda=0.01
+ppl: full-window 13.7189 (n=8184)   second-half 11.9640 (n=4096)   ctx=1024 chunks=8 fmt=bp6g128 lm=bp6g128
+avg_bits=2.6473 (body 2.6769)  hist L0/L1/L2/L3 = 2113404511/1637010601/2964733958/559052018 (29.1%/22.5%/40.8%/7.7%)
+ref: kld(all)=0.188748 top1(all)=0.8211 kld(half)=0.177061 top1(half)=0.8369  (n=8184/4096)
+=== bp6g128 lambda=0.02
+ppl: full-window 14.9062 (n=8184)   second-half 13.0045 (n=4096)   ctx=1024 chunks=8 fmt=bp6g128 lm=bp6g128
+avg_bits=2.1711 (body 2.2114)  hist L0/L1/L2/L3 = 2672380691/1882606758/2462479530/256734109 (36.7%/25.9%/33.9%/3.5%)
+ref: kld(all)=0.350216 top1(all)=0.7513 kld(half)=0.332789 top1(half)=0.7678  (n=8184/4096)

@@ -1,0 +1,86 @@
+=== lam=0.0080 ===  
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+codec_moe_cuda: loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=0.00800, VRAM P0=5832.00 MiB, meta=992.25 MiB, P1-cache=2723/3072 slots (5169.45 MiB), RAM P1+P2=11664.00 MiB)
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           pp512 |        210.18 ± 1.38 |
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_cache=5169.45 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 73728
+  RDO levels: L0=21.83% (444964801), L1=26.52% (540612942), L2=39.73% (809930374), L3=11.92% (242923627) | avg=2.835 bits
+  PCIe H2D: 24460.92 MiB transferred vs 165213.42 MiB unpruned 6b (14.81% of unpruned, 6.75x reduction)
+  P1 Cache: hits=584252, misses=5572 (99.06% hit rate)
+    Loop pass 0: hits=144860, misses=2596 (98.24% hit rate)
+    Loop pass 1: hits=147191, misses=265 (99.82% hit rate)
+    Loop pass 2: hits=147305, misses=151 (99.90% hit rate)
+================================
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           tg128 |         22.74 ± 0.49 |
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_cache=5169.45 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 12336
+  RDO levels: L0=21.72% (74092198), L1=26.47% (90263878), L2=39.83% (135855558), L3=11.98% (40854094) | avg=2.841 bits
+  PCIe H2D: 22510.45 MiB transferred vs 374706.00 MiB unpruned 6b (6.01% of unpruned, 16.65x reduction)
+  P1 Cache: hits=98612, misses=76 (99.92% hit rate)
+    Loop pass 0: hits=24653, misses=19 (99.92% hit rate)
+    Loop pass 1: hits=24664, misses=8 (99.97% hit rate)
+    Loop pass 2: hits=24661, misses=11 (99.96% hit rate)
+================================
+
+build: 04a0341 (1)
+=== lam=10.0 ===  
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+codec_moe_cuda: loaded 'E:\codec-llm\models\Inkling-2-Mini.cmoe' (arch=inkling2_loop, layers=24, E=128, K=8, embd=2304, ff=1152, rot=rht, op=situ, lam=10.00000, VRAM P0=5832.00 MiB, meta=992.25 MiB, P1-cache=2723/3072 slots (5169.45 MiB), RAM P1+P2=11664.00 MiB)
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           pp512 |        460.13 ± 7.85 |
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_cache=5169.45 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 73728
+  RDO levels: L0=99.61% (2030383585), L1=0.38% (7768987), L2=0.01% (276046), L3=0.00% (3126) | avg=0.008 bits
+  PCIe H2D: 1.69 MiB transferred vs 132704.58 MiB unpruned 6b (0.00% of unpruned, 78359.17x reduction)
+  P1 Cache: hits=572490, misses=17334 (97.06% hit rate)
+    Loop pass 0: hits=139374, misses=8082 (94.52% hit rate)
+    Loop pass 1: hits=147043, misses=413 (99.72% hit rate)
+    Loop pass 2: hits=147360, misses=96 (99.93% hit rate)
+================================
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |           tg128 |         32.77 ± 0.96 |
+
+=== codec_moe_cuda telemetry ===
+  VRAM:  plane0=5832.00 MiB, meta=992.25 MiB, p1_cache=5169.45 MiB
+  DDR5:  plane1=5832.00 MiB, plane2=5832.00 MiB
+  Tokens processed: 12336
+  RDO levels: L0=99.60% (339692300), L1=0.39% (1327477), L2=0.01% (45324), L3=0.00% (627) | avg=0.008 bits
+  PCIe H2D: 0.35 MiB transferred vs 374706.00 MiB unpruned 6b (0.00% of unpruned, 1075917.12x reduction)
+  P1 Cache: hits=98634, misses=54 (99.95% hit rate)
+    Loop pass 0: hits=24658, misses=14 (99.94% hit rate)
+    Loop pass 1: hits=24664, misses=8 (99.97% hit rate)
+    Loop pass 2: hits=24667, misses=5 (99.98% hit rate)
+================================
+
+build: 04a0341 (1)
+=== NVFP4 -ncmoe 14 ===  
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+| model                          |       size |     params | backend    | ngl |  n_cpu_moe |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ---------: | --------------: | -------------------: |
+| inkling2_loop ?B NVFP4         |  21.34 GiB |    26.07 B | CUDA       |  99 |         14 |           pp512 |         47.25 ± 0.32 |
+| inkling2_loop ?B NVFP4         |  21.34 GiB |    26.07 B | CUDA       |  99 |         14 |           tg128 |         29.09 ± 3.87 |
+
+build: 04a0341 (1)
+=== UD-Q4_K_M -ncmoe 4 ===  
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16275 MiB):
+  Device 0: NVIDIA GeForce RTX 5080, compute capability 12.0, VMM: yes, VRAM: 16275 MiB
+| model                          |       size |     params | backend    | ngl |  n_cpu_moe |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ---------: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          4 |           pp512 |      2183.05 ± 72.13 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | CUDA       |  99 |          4 |           tg128 |         80.61 ± 0.53 |
+
+build: 04a0341 (1)

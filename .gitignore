@@ -1,0 +1,31 @@
+# Python
+.venv*/
+__pycache__/
+*.pyc
+
+# Large local assets (downloaded or regenerated; see README)
+models/
+data/
+llamacpp/
+llamacpp-src/
+
+# Build outputs
+engine/build/
+*.obj
+*.exe
+*.lib
+*.dll
+*.exp
+*.pdb
+
+# Model files produced by the converters
+*.cvl
+*.cmoe
+*.gguf
+
+# Large or regenerable result artifacts
+results/**/*.logits
+results/**/*.cvref
+results/v22_final_eval.txt
+results/probe_udq4_fit.txt
+results/probe_udq4_ncmoe.txt

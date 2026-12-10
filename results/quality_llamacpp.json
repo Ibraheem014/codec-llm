@@ -1,0 +1,195 @@
+{
+  "generated": "2026-12-06",
+  "reference": {
+    "file": "results/ref/qwen3_8b_w8c1024.cvref",
+    "model": "models/Qwen3-8B (bf16 HF, run in fp32 on CPU)",
+    "n_windows": 8,
+    "ctx": 1024,
+    "topk": 128,
+    "vocab": 151936,
+    "ppl_all": 12.2557,
+    "ppl_second_half": 10.6456,
+    "forced_target_entries": 438
+  },
+  "protocol": {
+    "data": "data/wiki.test.raw, first 8 x 1024 tokens, HF tokenizer, no BOS",
+    "llama_cmd": "llama-perplexity -m <gguf> -f data/wiki.test.raw -c 1024 --chunks 8 --kl-divergence-base <dump>",
+    "scored_positions": "second half: t = 512..1022 per window (511/window, 4088 total); llama.cpp logs rows t=512..1022",
+    "kld": "KL(ref || cand) = sum_topk p (log p - log q) + p_rest (log p_rest - log q_rest), topk=128",
+    "ppl": "llama.cpp's own 'Final estimate' (exact logits over the 4088 second-half positions)",
+    "top1": "argmax(cand) == argmax(ref), both over the full vocab"
+  },
+  "rows": [
+    {
+      "quant": "Q2_K",
+      "kind": "ladder",
+      "gguf": "models/gguf/ladder/Qwen3-8B-Q2_K.gguf",
+      "size_bytes": 3281732640,
+      "size_gib": 3.056,
+      "n_params": 8190735360,
+      "bits_per_weight": 3.2053,
+      "bits_per_weight_tensors": 3.1995,
+      "ppl_second_half": 16.9088,
+      "ppl_from_dump": 16.8807,
+      "kld_vs_ref_second_half": 0.696554,
+      "top1_vs_ref_second_half": 0.66781,
+      "tok_s": null
+    },
+    {
+      "quant": "Q3_K_M",
+      "kind": "ladder",
+      "gguf": "models/gguf/ladder/Qwen3-8B-Q3_K_M.gguf",
+      "size_bytes": 4124161056,
+      "size_gib": 3.841,
+      "n_params": 8190735360,
+      "bits_per_weight": 4.0281,
+      "bits_per_weight_tensors": 4.0223,
+      "ppl_second_half": 11.5881,
+      "ppl_from_dump": 11.5487,
+      "kld_vs_ref_second_half": 0.143422,
+      "top1_vs_ref_second_half": 0.84491,
+      "tok_s": null
+    },
+    {
+      "quant": "Q4_K_M",
+      "kind": "ladder",
+      "gguf": "models/gguf/ladder/Qwen3-8B-Q4_K_M.gguf",
+      "size_bytes": 5027783712,
+      "size_gib": 4.682,
+      "n_params": 8190735360,
+      "bits_per_weight": 4.9107,
+      "bits_per_weight_tensors": 4.9049,
+      "ppl_second_half": 11.0222,
+      "ppl_from_dump": 10.9554,
+      "kld_vs_ref_second_half": 0.041825,
+      "top1_vs_ref_second_half": 0.91903,
+      "tok_s": null
+    },
+    {
+      "quant": "Q5_K_M",
+      "kind": "ladder",
+      "gguf": "models/gguf/ladder/Qwen3-8B-Q5_K_M.gguf",
+      "size_bytes": 5851112480,
+      "size_gib": 5.449,
+      "n_params": 8190735360,
+      "bits_per_weight": 5.7149,
+      "bits_per_weight_tensors": 5.709,
+      "ppl_second_half": 10.7446,
+      "ppl_from_dump": 10.6752,
+      "kld_vs_ref_second_half": 0.013454,
+      "top1_vs_ref_second_half": 0.95254,
+      "tok_s": null
+    },
+    {
+      "quant": "Q6_K",
+      "kind": "ladder",
+      "gguf": "models/gguf/ladder/Qwen3-8B-Q6_K.gguf",
+      "size_bytes": 6725899296,
+      "size_gib": 6.264,
+      "n_params": 8190735360,
+      "bits_per_weight": 6.5693,
+      "bits_per_weight_tensors": 6.5635,
+      "ppl_second_half": 10.7297,
+      "ppl_from_dump": 10.6532,
+      "kld_vs_ref_second_half": 0.005244,
+      "top1_vs_ref_second_half": 0.96502,
+      "tok_s": null
+    },
+    {
+      "quant": "Q8_0",
+      "kind": "ladder",
+      "gguf": "models/gguf/ladder/Qwen3-8B-Q8_0.gguf",
+      "size_bytes": 8709518368,
+      "size_gib": 8.111,
+      "n_params": 8190735360,
+      "bits_per_weight": 8.5067,
+      "bits_per_weight_tensors": 8.5009,
+      "ppl_second_half": 10.6708,
+      "ppl_from_dump": 10.6001,
+      "kld_vs_ref_second_half": 0.001154,
+      "top1_vs_ref_second_half": 0.98288,
+      "tok_s": null
+    },
+    {
+      "quant": "Q4_K_M (official Qwen GGUF)",
+      "kind": "official",
+      "gguf": "models/gguf/Qwen3-8B-Q4_K_M.gguf",
+      "size_bytes": 5027783488,
+      "size_gib": 4.682,
+      "n_params": 8190735360,
+      "bits_per_weight": 4.9107,
+      "bits_per_weight_tensors": 4.9049,
+      "ppl_second_half": 11.1174,
+      "ppl_from_dump": 11.0332,
+      "kld_vs_ref_second_half": 0.030426,
+      "top1_vs_ref_second_half": 0.92906,
+      "tok_s": null
+    }
+  ],
+  "sanity": {
+    "adapter_kld_vs_llamacpp": [
+      {
+        "base": "Q8_0",
+        "cand": "Q6_K",
+        "llamacpp_kld": 0.006074,
+        "quality_py_kld": 0.006074,
+        "rel_err": 0.0,
+        "llamacpp_same_top1": 0.96135,
+        "quality_py_top1": 0.96135,
+        "llamacpp_ppl_base": 10.600064,
+        "quality_py_ppl_base": 10.600065,
+        "quality_py_ppl_cand": 10.6532
+      },
+      {
+        "base": "Q8_0",
+        "cand": "Q4_K_M",
+        "llamacpp_kld": 0.04401,
+        "quality_py_kld": 0.044004,
+        "rel_err": 0.00013,
+        "llamacpp_same_top1": 0.9161,
+        "quality_py_top1": 0.9161,
+        "llamacpp_ppl_base": 10.600064,
+        "quality_py_ppl_base": 10.600065,
+        "quality_py_ppl_cand": 10.9554
+      },
+      {
+        "base": "Q8_0",
+        "cand": "Q2_K",
+        "llamacpp_kld": 0.714672,
+        "quality_py_kld": 0.714067,
+        "rel_err": 0.00085,
+        "llamacpp_same_top1": 0.66756,
+        "quality_py_top1": 0.66756,
+        "llamacpp_ppl_base": 10.600064,
+        "quality_py_ppl_base": 10.600065,
+        "quality_py_ppl_cand": 16.8807
+      }
+    ],
+    "reference_selfcheck": {
+      "qwen3_1p7b": {
+        "file": "results/ref/qwen3_1p7b_w8c1024.cvref",
+        "kld_self_max_abs": 3.6535456022568287e-13,
+        "file_ppl_window0": 10.68109331643992,
+        "hf_ppl_window0": 10.681095537353741,
+        "rel_err": 2.0792940325087272e-07,
+        "max_abs_nll_diff": 8.912921707349142e-07,
+        "ref_ppl_all": 20.8422
+      },
+      "qwen3_8b": {
+        "file": "results/ref/qwen3_8b_w8c1024.cvref",
+        "kld_self_max_abs": 3.6754365569296626e-13,
+        "file_ppl_window0": 6.993314587118131,
+        "hf_ppl_window0": 6.99331504094662,
+        "rel_err": 6.489461534808783e-08,
+        "max_abs_nll_diff": 8.896865182350666e-07,
+        "ref_ppl_all": 12.2557
+      }
+    },
+    "token_stream": "llama.cpp and HF Qwen3 tokenizers agree on all 8192 tokens of the 8 windows (verified byte-exact)"
+  },
+  "notes": [
+    "llama.cpp's logits dump stores log-probs quantised to uint16 over [max-16, max] nats; KLD from dumps reproduces llama.cpp's own --kl-divergence to <0.1% (see sanity), but PPL recomputed from a dump reads ~0.006 nats/position low, so the PPL column uses llama.cpp's reported value.",
+    "Q4_K_M (official Qwen GGUF) is the pre-existing models/gguf/Qwen3-8B-Q4_K_M.gguf, not re-made; the ladder Q4_K_M is re-quantised from the bf16 GGUF converted in this run.",
+    "tok/s not measured (GPU busy); to be filled on an idle GPU."
+  ]
+}

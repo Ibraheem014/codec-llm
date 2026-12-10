@@ -1,0 +1,18 @@
+{
+  "window": 0,
+  "kld_self_mean": -1.1523331349698444e-15,
+  "kld_self_max_abs": 3.6535456022568287e-13,
+  "coverage": 1023,
+  "n_pos": 1023,
+  "file_ppl_all": 10.68109331643992,
+  "hf_ppl_all": 10.681095537353741,
+  "file_ppl_second_half": 7.469022411771568,
+  "hf_ppl_second_half": 7.469023727012155,
+  "file_ppl_covered_only": 10.68109331643992,
+  "hf_ppl_covered_only": 10.681095537353741,
+  "max_abs_nll_diff": 8.912921707349142e-07,
+  "max_abs_nll_diff_second_half": 4.723732018874216e-07,
+  "rel_err_all": 2.0792940325087272e-07,
+  "rel_err_second_half": 1.76092704418096e-07,
+  "rel_err_covered_only": 2.0792940325087272e-07
+}
